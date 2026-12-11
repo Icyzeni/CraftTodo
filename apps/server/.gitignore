@@ -1,0 +1,7 @@
+# SQLite database files (runtime data, never commit)
+todoist.db
+todoist.db-shm
+todoist.db-wal
+
+# Rust build output
+target/

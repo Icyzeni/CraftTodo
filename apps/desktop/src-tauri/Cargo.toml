@@ -1,0 +1,38 @@
+[package]
+name = "desktop"
+version = "0.1.0"
+description = "CraftTodo 桌面客户端（Tauri 2.x 壳，前端复用 web/ 静态导出产物）"
+authors = ["nsh"]
+edition = "2021"
+rust-version = "1.77"
+
+# Tauri 2.x 标准依赖声明：
+# - tauri       ：核心框架（窗口、IPC、托盘）
+# - notification：系统通知插件（system:notify 命令底层）
+# - dialog      ：文件选择对话框（dialog:open-file / dialog:save-file 底层）
+# - fs          ：文件系统插件（供前端 JS API 使用；Rust 侧命令自行做 IO 与校验）
+# - shell       ：外壳插件（shell:allow-open，允许前端打开外部链接）
+# - single-instance：单实例（第二个实例启动时唤起已有窗口）
+# - serde / serde_json：数据结构序列化（与前端 TS 类型一一对应）
+#
+# 版本钉死说明（QA 流程项）：
+# fresh clone 时若不钉版本，cargo 会解析到 tauri 2.13.0（stable 编译失败）。
+# 这里把 tauri / tauri-build 钉到 yan 验证过可编译的组合（=2.12.7 / =2.7.6），
+# 并提交 Cargo.lock 固定全部传递依赖。
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.7", features = ["tray-icon"] }
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+# 桌面客户端发布构建的常规优化配置
+codegen-units = 1
+lto = true

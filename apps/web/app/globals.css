@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Focus design tokens. The web client mirrors the palette
+ * validated in nsh-client (same hex values), so both builds look alike.
+ * Dark mode is class-based on <html class="dark"> (toggle in sidebar).
+ * ------------------------------------------------------------------ */
+
+:root {
+  --bg: #ffffff;
+  --sidebar: #fafafa;
+  --sidebar-hover: #f0f0f0;
+  --border: #ececec;
+  --border-strong: #e0e0e0;
+  --text: #202020;
+  --muted: #a8a8a8;
+  --faint: #d6d6d6;
+  --accent: #dc4c3e;
+  --accent-hover: #c43f33;
+  --accent-soft: #fdf0ee;
+  --selected: #fff1ef;
+  --hover: #f7f7f7;
+  --done: #a8a8a8;
+  --danger: #dc4c3e;
+  --surface: #ffffff;
+  --surface-alt: #fbfbfb;
+  --surface-2: #f5f5f5;
+  --input-border: #e6e6e6;
+  --label: #8a8a8a;
+  --gold: #7a6f1f;
+  --green: #058527;
+  --backdrop: rgba(0, 0, 0, 0.35);
+  --btn-bg: #f1f1f1;
+  --btn-text: #202020;
+  --input-bg: #f9f9f9;
+  --chip-bg: #f2f2f2;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.1);
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --transition: 0.15s ease;
+  --transition-slow: 0.25s ease;
+}
+
+.dark {
+  --bg: #1c1c1e;
+  --sidebar: #2c2c2e;
+  --sidebar-hover: #3a3a3c;
+  --border: #3a3a3c;
+  --border-strong: #48484a;
+  --text: #f2f2f7;
+  --muted: #8e8e93;
+  --faint: #636366;
+  --accent: #ff6b5f;
+  --accent-hover: #ff8a80;
+  --accent-soft: #3a2a28;
+  --selected: #3a2a28;
+  --hover: #3a3a3c;
+  --done: #8e8e93;
+  --danger: #ff6b5f;
+  --surface: #2c2c2e;
+  --surface-alt: #1c1c1e;
+  --surface-2: #38383a;
+  --input-border: #3a3a3c;
+  --label: #8e8e93;
+  --gold: #d6b04a;
+  --green: #30d158;
+  --backdrop: rgba(0, 0, 0, 0.55);
+  --btn-bg: #3a3a3c;
+  --btn-text: #f2f2f7;
+  --input-bg: #232325;
+  --chip-bg: #3a3a3c;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+@theme {
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+    system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Semantic helpers (used everywhere in the app components). */
+.text-muted { color: var(--muted); }
+.text-faint { color: var(--faint); }
+.text-label { color: var(--label); }
+.text-accent { color: var(--accent); }
+.text-gold { color: var(--gold); }
+.text-green { color: var(--green); }
+.text-done { color: var(--done); }
+.text-danger { color: var(--danger); }
+.bg-app { background: var(--bg); }
+.bg-sidebar { background: var(--sidebar); }
+.bg-surface { background: var(--surface); }
+.bg-surface-alt { background: var(--surface-alt); }
+.bg-surface-2 { background: var(--surface-2); }
+.bg-accent { background: var(--accent); }
+.bg-accent-soft { background: var(--accent-soft); }
+.bg-selected { background: var(--selected); }
+.bg-hover { background: var(--hover); }
+.bg-btn { background: var(--btn-bg); color: var(--btn-text); }
+.bg-input { background: var(--input-bg); }
+.border-app { border-color: var(--border); }
+.border-strong { border-color: var(--border-strong); }
+.border-input { border-color: var(--input-border); }
+.border-accent { border-color: var(--accent); }
+.shadow-app { box-shadow: var(--shadow); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+
+/* Rounded corners. */
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded { border-radius: var(--radius); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+
+/* Transition utilities. */
+.transition { transition: var(--transition); }
+.transition-slow { transition: var(--transition-slow); }
+.transition-colors { transition: color var(--transition), background-color var(--transition), border-color var(--transition); }
+.transition-all { transition: all var(--transition); }
+
+/* Card surface — used for panels, kanban columns, stat cards. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Section header — small bold label with muted color. */
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* Divider line. */
+.divider {
+  border-top: 1px solid var(--border);
+}
+
+/* Focus ring for inputs and buttons. */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Todoist's grey action buttons. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--text);
+  transition: background-color var(--transition), color var(--transition);
+  user-select: none;
+}
+.btn:hover { background: var(--hover); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.dark .btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { color: var(--muted); }
+.btn-ghost:hover { color: var(--text); background: var(--hover); }
+.btn-danger { color: var(--danger); }
+.btn-danger:hover { background: var(--accent-soft); }
+.btn-sm { padding: 3px 8px; font-size: 12px; }
+.btn-icon { padding: 4px 6px; font-size: 16px; line-height: 1; }
+
+/* Inputs: Todoist's quick-add bar and inline fields. */
+.input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 13.5px;
+  color: var(--text);
+  outline: none;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input::placeholder { color: var(--faint); }
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Todoist's priority checkbox: a coloured ring, solid fill when done. */
+.todo-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid var(--faint);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.todo-check:hover { border-color: var(--accent); }
+.todo-check.done { background: var(--accent); border-color: var(--accent); }
+.todo-check.done::after {
+  content: "✓";
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Task row hover and selected states. */
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.task-row:hover { background: var(--hover); }
+.task-row.selected { background: var(--selected); }
+/* Drop-parent highlight: dragged task will become this row's subtask. */
+.task-row.drop-parent {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+/* Dragged source row: faded placeholder while the overlay follows the cursor. */
+.task-row.drag-source {
+  opacity: 0.35;
+  background: var(--hover);
+}
+
+/* Modal card (task detail). */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.15s ease;
+}
+.modal-card {
+  width: min(540px, 92vw);
+  max-height: 86vh;
+  background: var(--surface-alt);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.2s ease;
+}
+
+/* Sidebar nav item. */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background-color var(--transition), color var(--transition);
+}
+.nav-item:hover { background: var(--sidebar-hover); }
+.nav-item.active { background: var(--selected); font-weight: 600; }
+
+/* Badge / chip — small rounded label. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--chip-bg);
+  color: var(--muted);
+  transition: background-color var(--transition), color var(--transition);
+}
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+.badge-active { background: var(--accent); color: #fff; }
+
+/* Thin scrollbars for the list panes. */
+.scroll-thin { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 3px; }
+.scroll-thin::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Empty state — centered muted text with icon. */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 24px;
+  color: var(--muted);
+  text-align: center;
+}
+.empty-state-icon { font-size: 32px; opacity: 0.5; }
+.empty-state-text { font-size: 14px; }
+
+/* Drag insert-line fade-in animation (Todoist-style). */
+@keyframes fadeInLine {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Todoist-style drop indicator: a "lollipop" line. The dot's center sits
+ * exactly at the target indent position, so the user sees the resulting
+ * hierarchy level; the bar extends to the right edge. marginLeft is set
+ * inline per depth and transitions smoothly while dragging left/right. */
+.drop-line {
+  display: flex;
+  align-items: center;
+  height: 2px;
+  margin-top: -1px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 6;
+  pointer-events: none;
+  animation: fadeInLine 0.1s ease;
+  transition: margin-left 0.12s ease;
+}
+.drop-line-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+  flex-shrink: 0;
+}
+.drop-line-bar {
+  height: 2px;
+  flex: 1;
+  margin-left: -1px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Priority color bar — thin left border on task rows. */
+.priority-bar {
+  width: 3px;
+  border-radius: 2px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+.priority-p1 { background: #dc4c3e; }
+.priority-p2 { background: #e8912d; }
+.priority-p3 { background: #d6b04a; }
+.priority-p4 { background: var(--faint); }
+.dark .priority-p1 { background: #ff6b5f; }
+.dark .priority-p2 { background: #ff9f40; }
+.dark .priority-p3 { background: #d6b04a; }

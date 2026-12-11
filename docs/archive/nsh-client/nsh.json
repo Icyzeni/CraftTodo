@@ -1,0 +1,11 @@
+{
+  "name": "Focus",
+  "id": "com.example.focus",
+  "version": "0.1.0",
+  "build": 1,
+  "capabilities": {
+    "network": {
+      "hosts": ["127.0.0.1:8787", "localhost:8787", "127.0.0.1", "localhost"]
+    }
+  }
+}

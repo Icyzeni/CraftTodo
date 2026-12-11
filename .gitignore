@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+**/.next/
+**/.next-stale/
+**/out/
+**/target/
+*.tsbuildinfo
+
+# Local data (SQLite)
+*.db
+*.db-wal
+*.db-shm
+
+# Secrets
+.env
+**/.env.local
+
+# WorkBuddy internal — never commit, never modify
+.workbuddy-ai/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
