@@ -1,5 +1,7 @@
 # CraftTodo
 
+> 本项目由 WorkBuddy 开发。
+
 Todoist 风格的任务管理工具 —— 一个产品，三端实现：
 
 - **apps/web** — Next.js 16（React 19 + TypeScript + Tailwind CSS）前端主体，静态导出
